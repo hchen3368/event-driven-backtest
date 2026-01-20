@@ -1,0 +1,28 @@
+# Example configuration for momentum backtest
+
+data:
+  prices_path: "examples/data/prices.parquet"
+  features_path: "examples/data/features.parquet"
+  universes_path: "examples/data/universes.parquet"
+  returns_path: "examples/data/returns.parquet"
+
+calendar:
+  calendar_type: "us_equity"
+
+start_date: "2021-01-01"
+end_date: "2023-12-31"
+
+initial_capital: 1000000.0
+
+predict_frequency: "monthly"
+trade_frequency: "monthly"
+
+selection:
+  method: "top_fractile"
+  column: "momentum_12m_1m"
+  value: 0.1  # Top 10%
+  ascending: false  # Higher momentum is better
+
+sizing:
+  method: "equal_weight"
+  params: {}
